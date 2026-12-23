@@ -1,0 +1,45 @@
+{
+	"repoName": "fpp-plugin-fseqcheck",
+	"name": "FSEQ Checker",
+	"author": "Scott Hanson (computergeek1507)",
+	"description": "Checks every sequence in a playlist before the show: is the FSEQ on this player and on each MultiSync remote, and does it have data for all of that system's output channels? Also finds damaged files and remotes holding a different render. Reads from the MultiSync remotes on your network over HTTP and changes nothing.",
+	"homeURL": "https://github.com/computergeek1507/fpp-plugin-fseqcheck",
+	"srcURL": "https://github.com/computergeek1507/fpp-plugin-fseqcheck.git",
+	"bugURL": "https://github.com/computergeek1507/fpp-plugin-fseqcheck/issues",
+	"iconURL": "https://raw.githubusercontent.com/computergeek1507/fpp-plugin-fseqcheck/main/icon.png",
+	"releaseNotesStyle": "gitHistory",
+	"allowUpdates": 1,
+	"privacy": {
+		"summary": "Asks the FPP systems on your own network which sequences and output channels they have. The last result stays on this player; nothing goes to the internet.",
+		"sends": [
+			{
+				"to": "your MultiSync remotes, including any typed into the MultiSync remotes list",
+				"what": "web requests naming the sequences in the playlist",
+				"why": "to see whether each remote has the file and which channels it holds",
+				"alwaysOn": false
+			}
+		],
+		"collects": [],
+		"sensors": [],
+		"remoteAccess": "none",
+		"systemChanges": [],
+		"closedCode": false,
+		"other": "Anyone who can reach this FPP's web pages can start a check and download the results, which include your systems' names and addresses."
+	},
+	"versions": [
+		{
+			"minFPPVersion": "9.0",
+			"maxFPPVersion": "9.99",
+			"branch": "main",
+			"sha": "",
+			"allowUpdates": 1
+		},
+		{
+			"minFPPVersion": "10.0",
+			"maxFPPVersion": "10.99",
+			"branch": "main",
+			"sha": "",
+			"allowUpdates": 1
+		}
+	]
+}
