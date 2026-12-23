@@ -86,8 +86,7 @@
     return '<h3>All sequences</h3>' + table('fseqcheck-grid',
       '<th>Sequence</th>' + st.systems.map(function (s) { return '<th>' + esc(s.name) + '</th>'; }).join(''),
       st.sequences.map(function (q) {
-        var extra = q.unused_channels ? '<div class="small text-muted">Not output by any system: ' + esc(q.unused) + '</div>' : '';
-        return '<tr><td class="fseqcheck-wrap">' + esc(bare(q.name)) + extra + '</td>' + st.systems.map(function (s) {
+        return '<tr><td class="fseqcheck-wrap">' + esc(bare(q.name)) + '</td>' + st.systems.map(function (s) {
           var r = s.results[q.name];
           return '<td' + (r && r.problem ? ' title="' + esc(r.problem) + '"' : '') + '>' + (r ? badge(r.status) : '') + '</td>';
         }).join('') + '</tr>';

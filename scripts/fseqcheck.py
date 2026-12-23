@@ -620,7 +620,7 @@ def check(base, port, names, report):
     if seqs.disabled:
         seqs.note("Skipped %d disabled playlist entr%s." % (seqs.disabled, "y" if seqs.disabled == 1 else "ies"))
     order = list(seqs.found)
-    data["sequences"] = [{"name": n, "playlists": seqs.found[n], "unused": "", "unused_channels": 0} for n in order]
+    data["sequences"] = [{"name": n, "playlists": seqs.found[n]} for n in order]
     if not order:
         raise ApiError("There are no sequences to check in this playlist.")
 
@@ -632,9 +632,24 @@ def check(base, port, names, report):
     checker.run(systems[0])     # the player first: remotes are compared with it
     with cf.ThreadPoolExecutor(MAX_SYSTEMS_AT_ONCE) as pool:
         list(pool.map(checker.run, systems[1:]))
-    for row in data["sequences"]:
-        left = checker.unused(row["name"])
-        row["unused"], row["unused_channels"] = text(left), count(left)
+    if STOP.is_set():
+        return
+
+    # Usually the same few channels in every sequence, so say it once.
+    unused = {}
+    for name in order:
+        left = checker.unused(name)
+        if left:
+            unused.setdefault(text(left), []).append(name)
+    for channels, names in unused.items():
+        seqs.note("No system outputs channels %s, which are in the player's copy of %s." % (
+            channels, names[0] if len(names) == 1 else "%d sequences" % len(names)))
+    for s in systems[1:]:
+        ages = [x["problem"].split(" ")[0] for x in s["results"].values() if " render than " in x["problem"]]
+        if len(ages) > 1:
+            s["notes"].append("%d of %d sequences are a different render than the player's: %s." % (
+                len(ages), len(order), ", ".join("%d %s" % (ages.count(a), a.lower())
+                                                 for a in ("Older", "Newer") if a in ages)))
 
 
 def main():

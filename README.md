@@ -18,7 +18,7 @@ It only reads. Python 3 standard library: nothing to pip install, nothing to com
 | Warning | the remote's copy has a different length or frame rate than the player's, or was saved from xLights at a different time. It says which copy is older |
 | Not checked | the system didn't answer, has a UI password, or isn't FPP |
 
-Under **All sequences**, "Not output by any system" lists channels in the player's file that no system outputs. That is often just a gap between controllers in xLights. It is only shown when every system could be checked.
+The notes also list channels in the player's files that no system outputs. That is often just an unused part of the xLights layout. It is only shown when every system could be checked.
 
 ## What is checked
 
