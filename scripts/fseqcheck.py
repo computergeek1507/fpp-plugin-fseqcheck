@@ -103,6 +103,21 @@ def fseq_ranges(meta):
     return [(0, n - 1)] if n > 0 else []
 
 
+def saved_at(meta):
+    """When an FSEQ was saved, from its ID, or None if the ID isn't a time.
+
+    xLights uses the time in microseconds, or in seconds if the file was made
+    from a version 1 FSEQ, and keeps the ID when it uploads to a controller.
+    """
+    try:
+        t = int(meta.get("ID") or 0)
+    except ValueError:
+        return None
+    if t > 10 ** 14:
+        t /= 1e6
+    return t if 10 ** 9 < t < time.time() + 7 * 86400 else None
+
+
 # --------------------------------------------------------------------------
 # HTTP
 # --------------------------------------------------------------------------
@@ -451,7 +466,14 @@ class Checker:
         # A Name-HOSTNAME file is meant to be a separate render.
         v2 = all(str(m.get("Version", "")).startswith("2") for m in (ref, meta))
         if v2 and name == seq and str(ref.get("ID")) != str(meta.get("ID")):
-            return "Not the same render as the player's copy; upload it again if it was changed"
+            mine, theirs = saved_at(meta), saved_at(ref)
+            if not mine or not theirs:
+                return "Not the same render as the player's copy"
+            fmt = "%Y-%m-%d %H:%M:%S"
+            return "%s render than the player's copy (saved %s, player's %s)%s" % (
+                "Older" if mine < theirs else "Newer",
+                time.strftime(fmt, time.localtime(mine)), time.strftime(fmt, time.localtime(theirs)),
+                "" if mine < theirs else "; the player has the old one")
         return ""
 
     def check_espixelstick(self, s):
